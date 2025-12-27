@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Our Story</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet"/>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: #f8fff8;
+            color: #333;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+        }
+
+        .icon {
+            width: 50px;
+            height: 50px;
+            background: #9AE975;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .icon i {
+            font-size: 24px;
+            color: #2c3e50;
+        }
+
+        .blog-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .blog-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-top: 30px;
+        }
+
+        .blog-header h1 {
+            font-size: 42px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #9AE975, #cff1c0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .blog-header p {
+            font-size: 18px;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .blog-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(154, 233, 117, 0.15);
+            border: 2px solid #e8f5e0;
+        }
+
+        .blog-post {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #e8f5e0;
+        }
+
+        .blog-post:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 15px;
+            color: #888;
+            font-size: 14px;
+        }
+
+        .post-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .post-meta i {
+            color: #9AE975;
+        }
+
+        .post-title {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .post-excerpt {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .read-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #9AE975;
+            color: #2c3e50;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .read-btn i {
+            font-size: 16px;
+        }
+
+        .blog-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .stat-box {
+            background: #f9fff6;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid #e8f5e0;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .author-box {
+            background: #f9fff6;
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 40px;
+            border: 2px solid #e8f5e0;
+            text-align: center;
+        }
+
+        .author-avatar {
+            width: 80px;
+            height: 80px;
+            background: #9AE975;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+        }
+
+        .author-avatar i {
+            font-size: 36px;
+            color: #2c3e50;
+        }
+
+        .author-box h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .author-box p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .blog-header h1 {
+                font-size: 32px;
+            }
+            
+            .blog-content {
+                padding: 20px;
+            }
+            
+            .post-title {
+                font-size: 24px;
+            }
+            
+            .blog-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .blog-header h1 {
+                font-size: 28px;
+            }
+            
+            .blog-header p {
+                font-size: 16px;
+            }
+            
+            .post-title {
+                font-size: 20px;
+            }
+            
+            .post-excerpt {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Button -->
+    <div class="back-btn">
+        <div class="icon" id="backIcon">
+            <i class="ri-arrow-left-line"></i>
+        </div>
+    </div>
+
+    <!-- Blog Content -->
+    <div class="blog-container">
+        <div class="blog-header">
+            <h1>Our Website Journey</h1>
+            <p>Stories behind creating this beautiful platform</p>
+        </div>
+
+        <div class="blog-content">
+            <!-- Blog Post 1 -->
+            <div class="blog-post">
+                <div class="post-meta">
+                    <span><i class="ri-calendar-line"></i> March 15, 2024</span>
+                    <span><i class="ri-user-line"></i> Website Team</span>
+                    <span><i class="ri-time-line"></i> 5 min read</span>
+                </div>
+                <h2 class="post-title">The Beginning: Why We Built This Website</h2>
+                <p class="post-excerpt">
+                    Our journey started with a simple idea: create a platform that combines beauty with functionality. 
+                    We wanted to build something that not only looks great but also works perfectly for our users. 
+                    This website represents months of hard work, dedication, and passion for creating the best user experience.
+                </p>
+                <a href="#" class="read-btn">Read Full Story <i class="ri-arrow-right-line"></i></a>
+            </div>
+
+            <!-- Blog Post 2 -->
+            <div class="blog-post">
+                <div class="post-meta">
+                    <span><i class="ri-calendar-line"></i> March 10, 2024</span>
+                    <span><i class="ri-user-line"></i> Design Team</span>
+                    <span><i class="ri-time-line"></i> 4 min read</span>
+                </div>
+                <h2 class="post-title">Design Philosophy: The Green Color Palette</h2>
+                <p class="post-excerpt">
+                    Why did we choose green? Green represents growth, harmony, and freshness - exactly what we want 
+                    our website to convey. The #9AE975 and #cff1c0 colors create a calming yet vibrant atmosphere 
+                    that reflects our commitment to innovation and sustainability in digital design.
+                </p>
+                <a href="#" class="read-btn">Read Full Story <i class="ri-arrow-right-line"></i></a>
+            </div>
+
+            <!-- Blog Post 3 -->
+            <div class="blog-post">
+                <div class="post-meta">
+                    <span><i class="ri-calendar-line"></i> March 5, 2024</span>
+                    <span><i class="ri-user-line"></i> Development Team</span>
+                    <span><i class="ri-time-line"></i> 6 min read</span>
+                </div>
+                <h2 class="post-title">Behind the Scenes: Technical Challenges & Solutions</h2>
+                <p class="post-excerpt">
+                    Building a responsive, fast-loading website wasn't easy. We faced challenges with performance 
+                    optimization, cross-browser compatibility, and mobile responsiveness. This post dives into the 
+                    technical solutions we implemented to create a seamless experience across all devices.
+                </p>
+                <a href="#" class="read-btn">Read Full Story <i class="ri-arrow-right-line"></i></a>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="blog-stats">
+                <div class="stat-box">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Months of Development</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Code Commits</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Mobile Responsive</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Active Support</div>
+                </div>
+            </div>
+
+            <!-- Author Box -->
+            <div class="author-box">
+                <div class="author-avatar">
+                    <i class="ri-computer-line"></i>
+                </div>
+                <h3>About Our Team</h3>
+                <p>
+                    We're a passionate group of designers and developers who believe in creating 
+                    beautiful, functional websites. Our mission is to deliver exceptional digital 
+                    experiences that make a difference.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple back button functionality
+        document.getElementById('backIcon').addEventListener('click', function() {
+            window.location.href = "./index.html";
+        });
+
+        // Read more button functionality
+        document.querySelectorAll('.read-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const title = this.parentElement.querySelector('.post-title').textContent;
+                alert('This would open the full article: ' + title);
+            });
+        });
+    </script>
+</body>
+</html>

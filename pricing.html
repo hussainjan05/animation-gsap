@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Plans</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet"/>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .pricing-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .back-icon {
+            margin-bottom: 40px;
+        }
+
+        .back-icon a {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: black;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 20px;
+            background:  #9AE975;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .back-icon a:hover {
+            background: #c3ebb1;
+            transform: translateX(-5px);
+        }
+
+        .header-text {
+            text-align: center;
+            margin-bottom: 60px;
+            color: black;
+        }
+
+        .header-text h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-text p {
+            font-size: 20px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .pricing-card.popular {
+            border: 3px solid  #9AE975;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: #667eea;
+            color: white;
+            padding: 8px 40px;
+            transform: rotate(45deg);
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card-header h3 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .card-header .price {
+            font-size: 48px;
+            font-weight: bold;
+            color:  #9AE975;
+        }
+
+        .card-header .price span {
+            font-size: 24px;
+            color: #666;
+        }
+
+        .card-header .period {
+            color: #888;
+            font-size: 16px;
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .features li i {
+            color: #4CAF50;
+            font-size: 20px;
+        }
+
+        .features li.disabled {
+            color: #ccc;
+        }
+
+        .features li.disabled i {
+            color: #ccc;
+        }
+
+        .cta-button {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            text-align: center;
+            background: linear-gradient(135deg,  #9AE975 0%, #93a24b 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .faq-section {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 40px;
+            font-size: 36px;
+        }
+
+        .faq-item {
+            margin-bottom: 25px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 25px;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .faq-question h3 {
+            color: #333;
+            font-size: 20px;
+        }
+
+        .faq-question i {
+            color: #667eea;
+            font-size: 24px;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: #666;
+            line-height: 1.6;
+            padding-top: 10px;
+        }
+
+        .faq-answer.active {
+            max-height: 500px;
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-top: 40px;
+            color: white;
+            font-size: 18px;
+        }
+
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .header-text h1 {
+                font-size: 36px;
+            }
+            
+            .header-text p {
+                font-size: 18px;
+            }
+            
+            .faq-section {
+                padding: 30px 20px;
+            }
+            
+            .faq-section h2 {
+                font-size: 28px;
+            }
+            
+            .faq-question h3 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="pricing-container">
+        <!-- Back Button -->
+        <div class="back-icon">
+            <a href="./index.html">
+                <i class="ri-arrow-left-line"></i> Back to Home
+            </a>
+        </div>
+
+        <!-- Header -->
+        <div class="header-text">
+            <h1>Choose Your Perfect Plan</h1>
+            <p>Select the plan that best fits your needs. All plans come with a 30-day money-back guarantee.</p>
+        </div>
+
+        <!-- Pricing Cards -->
+        <div class="pricing-cards">
+            <!-- Basic Plan -->
+            <div class="pricing-card">
+                <div class="card-header">
+                    <h3>Basic</h3>
+                    <div class="price">$9<span>.99</span></div>
+                    <div class="period">per month</div>
+                </div>
+                <ul class="features">
+                    <li><i class="ri-check-line"></i> 10GB Storage</li>
+                    <li><i class="ri-check-line"></i> Up to 5 Users</li>
+                    <li><i class="ri-check-line"></i> Basic Support</li>
+                    <li class="disabled"><i class="ri-close-line"></i> Advanced Analytics</li>
+                    <li class="disabled"><i class="ri-close-line"></i> Priority Support</li>
+                    <li class="disabled"><i class="ri-close-line"></i> Custom Domain</li>
+                </ul>
+                <button class="cta-button">Get Started</button>
+            </div>
+
+            <!-- Pro Plan (Popular) -->
+            <div class="pricing-card popular">
+                <div class="popular-badge">Most Popular</div>
+                <div class="card-header">
+                    <h3>Professional</h3>
+                    <div class="price">$29<span>.99</span></div>
+                    <div class="period">per month</div>
+                </div>
+                <ul class="features">
+                    <li><i class="ri-check-line"></i> 100GB Storage</li>
+                    <li><i class="ri-check-line"></i> Up to 20 Users</li>
+                    <li><i class="ri-check-line"></i> Priority Support</li>
+                    <li><i class="ri-check-line"></i> Advanced Analytics</li>
+                    <li><i class="ri-check-line"></i> API Access</li>
+                    <li class="disabled"><i class="ri-close-line"></i> Custom Domain</li>
+                </ul>
+                <button class="cta-button">Get Started</button>
+            </div>
+
+            <!-- Enterprise Plan -->
+            <div class="pricing-card">
+                <div class="card-header">
+                    <h3>Enterprise</h3>
+                    <div class="price">$99<span>.99</span></div>
+                    <div class="period">per month</div>
+                </div>
+                <ul class="features">
+                    <li><i class="ri-check-line"></i> Unlimited Storage</li>
+                    <li><i class="ri-check-line"></i> Unlimited Users</li>
+                    <li><i class="ri-check-line"></i> 24/7 Premium Support</li>
+                    <li><i class="ri-check-line"></i> Advanced Analytics</li>
+                    <li><i class="ri-check-line"></i> Full API Access</li>
+                    <li><i class="ri-check-line"></i> Custom Domain & Branding</li>
+                </ul>
+                <button class="cta-button">Contact Sales</button>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>Can I switch plans anytime?</h3>
+                    <i class="ri-arrow-down-s-line"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, you can upgrade or downgrade your plan at any time. Changes take effect immediately, and you'll only pay the prorated difference for the rest of the billing cycle.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>Is there a free trial available?</h3>
+                    <i class="ri-arrow-down-s-line"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! All paid plans come with a 14-day free trial. No credit card required to start your trial.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>What payment methods do you accept?</h3>
+                    <i class="ri-arrow-down-s-line"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>We accept all major credit cards (Visa, MasterCard, American Express), PayPal, and bank transfers for annual plans.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>Do you offer discounts for non-profits?</h3>
+                    <i class="ri-arrow-down-s-line"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, we offer a 50% discount for registered non-profit organizations. Contact our sales team with your documentation to apply for the discount.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-info">
+            <p>Need help choosing? <a href="mailto:sales@example.com">Contact our sales team</a> or call us at <a href="tel:+1234567890">(123) 456-7890</a></p>
+        </div>
+    </div>
+
+    <script>
+        // FAQ Toggle Function
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('i');
+            
+            answer.classList.toggle('active');
+            
+            if (answer.classList.contains('active')) {
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Add click event to pricing buttons
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const plan = this.closest('.pricing-card').querySelector('h3').textContent;
+                alert(`You selected the ${plan} plan! Redirecting to checkout...`);
+                // In real implementation, redirect to checkout page
+                // window.location.href = '/checkout?plan=' + plan.toLowerCase();
+            });
+        });
+
+        // Add animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.pricing-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
