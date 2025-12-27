@@ -2,6 +2,16 @@
    window.location.href = "./about.html"
  })
 
+ let cursor = document.getElementById("cursor");
+
+ document.querySelector("body").addEventListener("mousemove", (crs)=>{
+    gsap.to(cursor ,{
+        x: crs.x,
+        y: crs.y,
+        duration: 0.3,
+    })
+
+})
 
 function section1(){
 
